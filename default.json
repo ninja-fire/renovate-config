@@ -1,0 +1,48 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate rules: weekly update PRs with supply-chain safety rules.",
+  "extends": ["config:best-practices", ":dependencyDashboard"],
+  "timezone": "Europe/Paris",
+  "schedule": ["before 7am on monday"],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "rangeStrategy": "pin",
+  "automerge": false,
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
+  "labels": ["dependencies"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 7am on monday"]
+  },
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "schedule": ["at any time"],
+    "minimumReleaseAge": "1 day",
+    "labels": ["dependencies", "security"]
+  },
+  "packageRules": [
+    {
+      "description": "One grouped PR per week for everything that is not a major version.",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "weekly non-major updates"
+    },
+    {
+      "description": "Major versions wait for a tick in the Dependency Dashboard issue.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Expo / React Native versions are tied to the Expo SDK: never bump them one by one; upgrade the SDK by hand with `npx expo install --fix`.",
+      "matchPackageNames": ["expo", "expo-*", "@expo/*", "jest-expo", "react-native", "react-native-*", "@react-native/*", "@react-native-community/*"],
+      "groupName": "Expo SDK",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Packages whose install script is approved per version in package.json allowScripts: the check fails until the new version is reviewed.",
+      "matchPackageNames": ["better-sqlite3"],
+      "groupName": "better-sqlite3 (install script, needs review)",
+      "prBodyNotes": ["⚠️ This package runs an install script. The `dependency-check` job fails until you review the new version and approve it: `npm approve-scripts better-sqlite3`, then commit `package.json` on this branch."]
+    }
+  ]
+}
