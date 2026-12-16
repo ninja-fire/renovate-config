@@ -31,7 +31,7 @@ jobs:
 
 | Rule | Where |
 |---|---|
-| Update PRs once a week (Monday morning, Paris time), grouped: one PR for all minor/patch updates | `default.json` |
+| Update PRs once a week (created on Monday or Tuesday, Paris time: the hosted app visits repos irregularly, so a narrower window gets missed), grouped: one PR for all minor/patch updates | `default.json` |
 | A version must be public for **7 days** before it is proposed (security fixes: 1 day) | `default.json` |
 | Major versions and Expo SDK packages wait for a tick in the Dependency Dashboard issue | `default.json` |
 | Nothing is merged automatically | `default.json` |

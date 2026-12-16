@@ -3,7 +3,7 @@
   "description": "Shared Renovate rules: weekly update PRs with supply-chain safety rules.",
   "extends": ["config:best-practices", ":dependencyDashboard"],
   "timezone": "Europe/Paris",
-  "schedule": ["before 7am on monday"],
+  "schedule": ["* * * * 1,2"],
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
   "rangeStrategy": "pin",
@@ -13,7 +13,7 @@
   "labels": ["dependencies"],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 7am on monday"]
+    "schedule": ["* * * * 1,2"]
   },
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
