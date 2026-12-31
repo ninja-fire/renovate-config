@@ -20,6 +20,7 @@
   ],
   "lockFileMaintenance": {
     "enabled": true,
+    "minimumReleaseAge": null,
     "schedule": [
       "* * * * 1,2"
     ]
