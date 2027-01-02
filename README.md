@@ -36,6 +36,7 @@ jobs:
 | Major versions and Expo SDK packages wait for a tick in the Dependency Dashboard issue | `default.json` |
 | Nothing is merged automatically | `default.json` |
 | GitHub Actions and Docker images pinned to an exact commit / digest | `config:best-practices` |
+| `engines` and `peerDependencies` stay ranges (everything else in `package.json` is pinned) | `default.json` |
 | Local installs also refuse versions younger than 7 days | repo `.npmrc` (`min-release-age=7`) or `pnpm-workspace.yaml` (`minimumReleaseAge: 10080`) |
 | A dependency's install script runs only if approved in `package.json` `allowScripts` (pnpm: `allowBuilds`); an unreviewed one fails the install | repo `.npmrc` (`strict-allow-scripts=true`) or `pnpm-workspace.yaml` (`strictDepBuilds: true`) |
 | Every PR: clean install under those rules, `npm audit signatures`, OSV vulnerability scan, the repo's lint/tests/build | `.github/workflows/dependency-check.yml` |
